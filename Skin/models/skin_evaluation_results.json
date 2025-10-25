@@ -1,0 +1,51 @@
+{
+  "overall_accuracy": 0.7237569093704224,
+  "overall_loss": 0.8696020841598511,
+  "class_analysis": {
+    "Actinic keratosis": {
+      "arabic_name": "التقران السعفي",
+      "accuracy": 0.65,
+      "count": 20
+    },
+    "Atopic Dermatitis": {
+      "arabic_name": "التهاب الجلد التأتبي",
+      "accuracy": 0.8571428571428571,
+      "count": 21
+    },
+    "Benign keratosis": {
+      "arabic_name": "التقران الحميد",
+      "accuracy": 0.75,
+      "count": 20
+    },
+    "Dermatofibroma": {
+      "arabic_name": "الورم الليفي الجلدي",
+      "accuracy": 0.35,
+      "count": 20
+    },
+    "Melanocytic nevus": {
+      "arabic_name": "الوحمة الميلانينية",
+      "accuracy": 0.65,
+      "count": 20
+    },
+    "Melanoma": {
+      "arabic_name": "الميلانوما",
+      "accuracy": 0.65,
+      "count": 20
+    },
+    "Squamous cell carcinoma": {
+      "arabic_name": "سرطان الخلايا الحرشفية",
+      "accuracy": 0.6,
+      "count": 20
+    },
+    "Tinea Ringworm Candidiasis": {
+      "arabic_name": "السعفة والقلاع",
+      "accuracy": 1.0,
+      "count": 20
+    },
+    "Vascular lesion": {
+      "arabic_name": "الآفة الوعائية",
+      "accuracy": 1.0,
+      "count": 20
+    }
+  }
+}

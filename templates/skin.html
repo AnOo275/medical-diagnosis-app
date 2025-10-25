@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block title %}تشخيص أمراض الجلد - نظام التشخيص الطبي{% endblock %}
+
+{% block content %}
+<div class="diagnosis-container skin-diagnosis">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- رأس الصفحة -->
+                <div class="diagnosis-header text-center mb-5">
+                    <h1 class="page-title animate-fade-in">
+                        <i class="fas fa-allergies me-3"></i>
+                        تشخيص أمراض الجلد
+                    </h1>
+                    <p class="page-subtitle animate-fade-in-delay">
+                        قم برفع صورة الآفة الجلدية أو استخدم الكاميرا للحصول على تشخيص دقيق
+                    </p>
+                </div>
+
+                <!-- خيارات الرفع -->
+                <div class="upload-options mb-5">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="upload-card text-center animate-card">
+                                <div class="upload-icon">
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <h4>رفع صورة</h4>
+                                <p>اختر صورة من جهازك</p>
+                                <input type="file" id="skinFileInput" accept="image/*" class="d-none">
+                                <button class="btn btn-primary"
+                                    onclick="document.getElementById('skinFileInput').click()">
+                                    اختر صورة
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="upload-card text-center animate-card-delay">
+                                <div class="upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <h4>الكاميرا</h4>
+                                <p>التقاط صورة مباشرة</p>
+                                <button class="btn btn-primary" id="startCameraSkin">
+                                    تشغيل الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معاينة الصورة -->
+                <div class="image-preview-section mb-5" id="skinPreviewSection" style="display: none;">
+                    <h3 class="section-title mb-4">معاينة الصورة</h3>
+                    <div class="preview-container text-center">
+                        <img id="skinPreview" class="preview-image">
+                        <div class="preview-actions mt-3">
+                            <button class="btn btn-success me-2" id="analyzeSkin">
+                                <i class="fas fa-search me-2"></i>تحليل الصورة
+                            </button>
+                            <button class="btn btn-outline-secondary" id="changeSkinImage">
+                                <i class="fas fa-redo me-2"></i>تغيير الصورة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الكاميرا -->
+                <div class="camera-section mb-5" id="skinCameraSection" style="display: none;">
+                    <h3 class="section-title mb-4">الكاميرا</h3>
+                    <div class="camera-container text-center">
+                        <video id="skinCamera" autoplay playsinline class="camera-view"></video>
+                        <div class="camera-actions mt-3">
+                            <button class="btn btn-success me-2" id="captureSkin">
+                                <i class="fas fa-camera me-2"></i>التقاط صورة
+                            </button>
+                            <button class="btn btn-outline-secondary" id="stopCameraSkin">
+                                <i class="fas fa-stop me-2"></i>إيقاف الكاميرا
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نتائج التحليل -->
+                <div class="results-section" id="skinResultsSection" style="display: none;">
+                    <h3 class="section-title mb-4">نتائج التشخيص</h3>
+                    <div class="results-card">
+                        <div class="diagnosis-result text-center mb-4">
+                            <h4 id="skinDiagnosis" class="diagnosis-text"></h4>
+                            <div class="confidence-level mt-3">
+                                <div class="progress">
+                                    <div id="skinConfidenceBar" class="progress-bar" role="progressbar"></div>
+                                </div>
+                                <span id="skinConfidenceText" class="confidence-text"></span>
+                            </div>
+                        </div>
+
+                        <div class="detailed-analysis">
+                            <h5>التفاصيل التحليلية</h5>
+                            <div id="skinDetailedResults" class="detailed-results">
+                                <!-- سيتم ملؤها بالنتائج -->
+                            </div>
+                        </div>
+
+                        <div class="recommendations mt-4">
+                            <h5>التوصيات</h5>
+                            <div id="skinRecommendations" class="recommendations-content">
+                                <!-- سيتم ملؤها بالتوصيات -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معلومات الأمراض -->
+                <div class="diseases-info mt-5">
+                    <h3 class="section-title mb-4">أنواع الأمراض المشخصة</h3>
+                    <div class="row">
+                        {% for disease in skin_classes.arabic_names %}
+                        <div class="col-md-4 mb-3">
+                            <div class="disease-item">
+                                <i class="fas fa-dot-circle disease-icon"></i>
+                                <span>{{ disease }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fileInput = document.getElementById('skinFileInput');
+        const previewSection = document.getElementById('skinPreviewSection');
+        const previewImage = document.getElementById('skinPreview');
+        const cameraSection = document.getElementById('skinCameraSection');
+        const startCameraBtn = document.getElementById('startCameraSkin');
+        const stopCameraBtn = document.getElementById('stopCameraSkin');
+        const captureBtn = document.getElementById('captureSkin');
+        const analyzeBtn = document.getElementById('analyzeSkin');
+        const changeImageBtn = document.getElementById('changeSkinImage');
+        const resultsSection = document.getElementById('skinResultsSection');
+
+        let currentImage = null;
+
+        fileInput.addEventListener('change', function (e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    previewImage.src = event.target.result;
+                    previewSection.style.display = 'block';
+                    cameraSection.style.display = 'none';
+                    resultsSection.style.display = 'none';
+                    currentImage = file;
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+
+        startCameraBtn.addEventListener('click', function () {
+            startCamera('skinCamera', 'skinCameraSection', 'skinPreviewSection');
+        });
+
+        stopCameraBtn.addEventListener('click', function () {
+            stopCamera('skinCamera');
+            cameraSection.style.display = 'none';
+        });
+
+        captureBtn.addEventListener('click', function () {
+            captureImage('skinCamera', 'skinPreview');
+            previewSection.style.display = 'block';
+            cameraSection.style.display = 'none';
+        });
+
+        changeImageBtn.addEventListener('click', function () {
+            previewSection.style.display = 'none';
+            fileInput.value = '';
+            currentImage = null;
+        });
+
+        analyzeBtn.addEventListener('click', function () {
+            if (!currentImage && !previewImage.src) {
+                alert('يرجى اختيار صورة أولاً');
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري التحليل...';
+
+            const formData = new FormData();
+            if (currentImage) {
+                formData.append('file', currentImage);
+
+                fetch('/predict/skin', {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        displaySkinResults(data);
+                        resultsSection.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('حدث خطأ أثناء التحليل');
+                    })
+                    .finally(() => {
+                        analyzeBtn.disabled = false;
+                        analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>تحليل الصورة';
+                    });
+            } else {
+                fetch('/predict/skin', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        image: previewImage.src
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        displaySkinResults(data);
+                        resultsSection.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('حدث خطأ أثناء التحليل');
+                    })
+                    .finally(() => {
+                        analyzeBtn.disabled = false;
+                        analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>تحليل الصورة';
+                    });
+            }
+        });
+
+        function displaySkinResults(data) {
+            console.log('🔧 Displaying skin results:', data);
+
+            // التحقق من نجاح العملية
+            if (!data.success) {
+                alert('خطأ: ' + (data.error || 'غير معروف'));
+                return;
+            }
+
+            // التحقق من وجود البيانات المطلوبة
+            if (!data.diagnosis || !data.diagnosis.arabic) {
+                console.error('❌ Missing required data:', data);
+                alert('خطأ في بيانات التشخيص المستلمة');
+                return;
+            }
+
+            const diagnosis = data.diagnosis;
+            const allPredictions = data.all_predictions || {};
+            const recommendations = data.recommendations || [];
+
+            // عرض التشخيص الرئيسي
+            document.getElementById('skinDiagnosis').textContent = `التشخيص: ${diagnosis.arabic}`;
+
+            // عرض مستوى الثقة
+            const confidence = diagnosis.confidence || 0;
+            const confidencePercent = (confidence * 100).toFixed(2);
+            const confidenceBar = document.getElementById('skinConfidenceBar');
+            const confidenceText = document.getElementById('skinConfidenceText');
+
+            confidenceBar.style.width = `${confidencePercent}%`;
+            confidenceBar.textContent = `${confidencePercent}%`;
+
+            // إضافة لون الثقة إذا كان متوفراً
+            if (diagnosis.confidence_color) {
+                confidenceBar.className = `progress-bar bg-${diagnosis.confidence_color}`;
+            }
+
+            confidenceText.textContent = `مستوى الثقة: ${confidencePercent}%${diagnosis.confidence_level ? ` (${diagnosis.confidence_level})` : ''}`;
+
+            // عرض النتائج التفصيلية
+            const detailedResults = document.getElementById('skinDetailedResults');
+            detailedResults.innerHTML = '';
+
+            Object.entries(allPredictions).forEach(([disease, confidence]) => {
+                const diseaseConfidencePercent = (confidence * 100).toFixed(2);
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+
+                // تمييز التشخيص الرئيسي
+                const isMainDiagnosis = disease === diagnosis.arabic;
+                const itemClass = isMainDiagnosis ? 'main-diagnosis' : '';
+
+                resultItem.innerHTML = `
+                    <div class="disease-name ${itemClass}">${disease}</div>
+                    <div class="confidence-bar-container">
+                        <div class="confidence-bar" style="width: ${diseaseConfidencePercent}%"></div>
+                    </div>
+                    <div class="confidence-percent ${itemClass}">${diseaseConfidencePercent}%</div>
+                `;
+                detailedResults.appendChild(resultItem);
+            });
+
+            // عرض التوصيات
+            const recommendationsDiv = document.getElementById('skinRecommendations');
+            let recommendationsHTML = '';
+
+            if (recommendations.length > 0) {
+                recommendationsHTML = `
+                    <div class="alert alert-${diagnosis.confidence_color || 'info'}">
+                        <strong>التشخيص:</strong> ${diagnosis.arabic}<br>
+                        <strong>مستوى الثقة:</strong> ${confidencePercent}%${diagnosis.confidence_level ? ` (${diagnosis.confidence_level})` : ''}
+                    </div>
+                    <h6>التوصيات الطبية:</h6>
+                    <ul class="recommendations-list">
+                        ${recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                `;
+            } else {
+                recommendationsHTML = `
+                    <div class="alert alert-info">
+                        <strong>التشخيص:</strong> ${diagnosis.arabic}<br>
+                        <strong>مستوى الثقة:</strong> ${confidencePercent}%
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i>
+                        يرجى مراجعة طبيب الجلدية للتأكد من التشخيص والحصول على العلاج المناسب.
+                    </div>
+                `;
+            }
+
+            // إضافة تنبيه للحالات الطارئة
+            if (diagnosis.is_emergency) {
+                recommendationsHTML += `
+                    <div class="alert alert-danger mt-3">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>تنبيه:</strong> هذه حالة طارئة تحتاج إلى تدخل فوري
+                    </div>
+                `;
+            }
+
+            recommendationsDiv.innerHTML = recommendationsHTML;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}تشخيص أورام الدماغ - نظام التشخيص الطبي{% endblock %}
+
+{% block content %}
+<div class="diagnosis-container brain-diagnosis">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="diagnosis-header text-center mb-5">
+                    <h1 class="page-title animate-fade-in">
+                        <i class="fas fa-brain me-3"></i>
+                        تشخيص أورام الدماغ
+                    </h1>
+                    <p class="page-subtitle animate-fade-in-delay">
+                        قم برفع صورة الرنين المغناطيسي أو استخدم الكاميرا للحصول على تشخيص دقيق
+                    </p>
+                </div>
+
+                <div class="upload-options mb-5">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="upload-card text-center animate-card">
+                                <div class="upload-icon">
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <h4>رفع صورة</h4>
+                                <p>اختر صورة من جهازك</p>
+                                <input type="file" id="brainFileInput" accept="image/*" class="d-none">
+                                <button class="btn btn-primary"
+                                    onclick="document.getElementById('brainFileInput').click()">
+                                    اختر صورة
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="upload-card text-center animate-card-delay">
+                                <div class="upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <h4>الكاميرا</h4>
+                                <p>التقاط صورة مباشرة</p>
+                                <button class="btn btn-primary" id="startCameraBrain">
+                                    تشغيل الكاميرا
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-preview-section mb-5" id="brainPreviewSection" style="display: none;">
+                    <h3 class="section-title mb-4">معاينة الصورة</h3>
+                    <div class="preview-container text-center">
+                        <img id="brainPreview" class="preview-image">
+                        <div class="preview-actions mt-3">
+                            <button class="btn btn-success me-2" id="analyzeBrain">
+                                <i class="fas fa-search me-2"></i>تحليل الصورة
+                            </button>
+                            <button class="btn btn-outline-secondary" id="changeBrainImage">
+                                <i class="fas fa-redo me-2"></i>تغيير الصورة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="camera-section mb-5" id="brainCameraSection" style="display: none;">
+                    <h3 class="section-title mb-4">الكاميرا</h3>
+                    <div class="camera-container text-center">
+                        <video id="brainCamera" autoplay playsinline class="camera-view"></video>
+                        <div class="camera-actions mt-3">
+                            <button class="btn btn-success me-2" id="captureBrain">
+                                <i class="fas fa-camera me-2"></i>التقاط صورة
+                            </button>
+                            <button class="btn btn-outline-secondary" id="stopCameraBrain">
+                                <i class="fas fa-stop me-2"></i>إيقاف الكاميرا
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section" id="brainResultsSection" style="display: none;">
+                    <h3 class="section-title mb-4">نتائج التشخيص</h3>
+                    <div class="results-card">
+                        <div class="diagnosis-result text-center mb-4">
+                            <h4 id="brainDiagnosis" class="diagnosis-text"></h4>
+                            <div class="confidence-level mt-3">
+                                <div class="progress">
+                                    <div id="brainConfidenceBar" class="progress-bar" role="progressbar"></div>
+                                </div>
+                                <span id="brainConfidenceText" class="confidence-text"></span>
+                            </div>
+                        </div>
+
+                        <div class="detailed-analysis">
+                            <h5>التفاصيل التحليلية</h5>
+                            <div id="brainDetailedResults" class="detailed-results"></div>
+                        </div>
+
+                        <div class="recommendations mt-4">
+                            <h5>التوصيات</h5>
+                            <div id="brainRecommendations" class="recommendations-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumors-info mt-5">
+                    <h3 class="section-title mb-4">أنواع الأورام المشخصة</h3>
+                    <div class="row">
+                        {% for tumor in brain_classes.arabic_names %}
+                        <div class="col-md-6 mb-3">
+                            <div class="tumor-item">
+                                <i class="fas fa-dot-circle tumor-icon"></i>
+                                <span>{{ tumor }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fileInput = document.getElementById('brainFileInput');
+        const previewSection = document.getElementById('brainPreviewSection');
+        const previewImage = document.getElementById('brainPreview');
+        const cameraSection = document.getElementById('brainCameraSection');
+        const startCameraBtn = document.getElementById('startCameraBrain');
+        const stopCameraBtn = document.getElementById('stopCameraBrain');
+        const captureBtn = document.getElementById('captureBrain');
+        const analyzeBtn = document.getElementById('analyzeBrain');
+        const changeImageBtn = document.getElementById('changeBrainImage');
+        const resultsSection = document.getElementById('brainResultsSection');
+
+        let currentImage = null;
+
+        fileInput.addEventListener('change', function (e) {
+            handleImageUpload(fileInput, previewImage, previewSection)
+                .then(file => {
+                    currentImage = file;
+                    cameraSection.style.display = 'none';
+                    resultsSection.style.display = 'none';
+                })
+                .catch(error => {
+                    showError(error);
+                });
+        });
+
+        startCameraBtn.addEventListener('click', function () {
+            startCamera('brainCamera', 'brainCameraSection', 'brainPreviewSection');
+        });
+
+        stopCameraBtn.addEventListener('click', function () {
+            stopCamera('brainCamera');
+            cameraSection.style.display = 'none';
+        });
+
+        captureBtn.addEventListener('click', function () {
+            captureImage('brainCamera', 'brainPreview');
+            previewSection.style.display = 'block';
+            cameraSection.style.display = 'none';
+        });
+
+        changeImageBtn.addEventListener('click', function () {
+            previewSection.style.display = 'none';
+            fileInput.value = '';
+            currentImage = null;
+        });
+
+        analyzeBtn.addEventListener('click', function () {
+            if (!currentImage && !previewImage.src) {
+                showError('يرجى اختيار صورة أولاً');
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري التحليل...';
+
+            const formData = new FormData();
+            if (currentImage) {
+                formData.append('file', currentImage);
+
+                fetch('/predict/brain', {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        displayPredictionResults(data, 'brain');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showError('حدث خطأ أثناء التحليل');
+                    })
+                    .finally(() => {
+                        analyzeBtn.disabled = false;
+                        analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>تحليل الصورة';
+                    });
+            } else {
+                fetch('/predict/brain', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: previewImage.src })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        displayPredictionResults(data, 'brain');
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showError('حدث خطأ أثناء التحليل');
+                    })
+                    .finally(() => {
+                        analyzeBtn.disabled = false;
+                        analyzeBtn.innerHTML = '<i class="fas fa-search me-2"></i>تحليل الصورة';
+                    });
+            }
+        });
+    });
+</script>
+{% endblock %}

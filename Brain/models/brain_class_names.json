@@ -1,0 +1,20 @@
+{
+  "english_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "arabic_names": [
+    "الورم الدبقي",
+    "الورم السحائي",
+    "لا يوجد ورم",
+    "ورم الغدة النخامية"
+  ],
+  "class_indices": {
+    "glioma": 0,
+    "meningioma": 1,
+    "notumor": 2,
+    "pituitary": 3
+  }
+}

@@ -1,0 +1,37 @@
+# ملفات البيئة
+venv/
+env/
+.venv/
+.env
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ملفات Python
+__pycache__/
+*.pyc
+*.pyo
+
+# ملفات Jupyter
+.ipynb_checkpoints/
+
+# بيانات التدريب الكبيرة (مستثناة)
+Covid/Covid/
+Covid/Normal/
+Covid/Viral Pneumonia/
+
+# ملفات السجلات
+*.log
+logs/
+
+# ملفات IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ملفات مؤقتة
+*.tmp
+*.temp

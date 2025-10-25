@@ -1,0 +1,17 @@
+{
+  "english_names": [
+    "Covid",
+    "Normal",
+    "Viral_Pneumonia"
+  ],
+  "arabic_names": [
+    "كوفيد-19",
+    "حالة طبيعية",
+    "التهاب رئوي فيروسي"
+  ],
+  "class_indices": {
+    "Covid": 0,
+    "Normal": 1,
+    "Viral_Pneumonia": 2
+  }
+}

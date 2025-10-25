@@ -1,0 +1,35 @@
+{
+  "english_names": [
+    "Actinic keratosis",
+    "Atopic Dermatitis",
+    "Benign keratosis",
+    "Dermatofibroma",
+    "Melanocytic nevus",
+    "Melanoma",
+    "Squamous cell carcinoma",
+    "Tinea Ringworm Candidiasis",
+    "Vascular lesion"
+  ],
+  "arabic_names": [
+    "التقران السعفي",
+    "التهاب الجلد التأتبي",
+    "التقران الحميد",
+    "الورم الليفي الجلدي",
+    "الوحمة الميلانينية",
+    "الميلانوما",
+    "سرطان الخلايا الحرشفية",
+    "السعفة والقلاع",
+    "الآفة الوعائية"
+  ],
+  "class_indices": {
+    "Actinic keratosis": 0,
+    "Atopic Dermatitis": 1,
+    "Benign keratosis": 2,
+    "Dermatofibroma": 3,
+    "Melanocytic nevus": 4,
+    "Melanoma": 5,
+    "Squamous cell carcinoma": 6,
+    "Tinea Ringworm Candidiasis": 7,
+    "Vascular lesion": 8
+  }
+}

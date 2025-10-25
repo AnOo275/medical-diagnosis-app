@@ -1,0 +1,6 @@
+{
+  "accuracy": 0.8947368264198303,
+  "loss": 0.2783699929714203,
+  "total_samples": 1311,
+  "num_classes": 4
+}

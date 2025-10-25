@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title animate-fade-in">نظام التشخيص الطبي المتقدم</h1>
+                <p class="hero-subtitle animate-fade-in-delay">
+                    استخدم قوة الذكاء الاصطناعي لتشخيص الأمراض بدقة وسرعة. اختر من بين نماذجنا المتخصصة للتشخيص الدقيق.
+                </p>
+                <div class="hero-buttons animate-fade-in-delay-2">
+                    <a href="#models" class="btn btn-primary btn-lg me-3">استكشاف النماذج</a>
+                    <a href="#how-it-works" class="btn btn-outline-primary btn-lg">كيف يعمل</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image animate-float">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="models" class="models-section">
+    <div class="container">
+        <h2 class="section-title text-center" style="color: #667eea;">نماذج التشخيص المتاحة</h2>
+        <p class="section-subtitle text-center" style="color: #667eea;">اختر النموذج المناسب لنوع
+            التشخيص المطلوب</p>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="model-card skin-model animate-card">
+                    <div class="model-icon">
+                        <i class="fas fa-allergies"></i>
+                    </div>
+                    <h3>تشخيص أمراض الجلد</h3>
+                    <p>تشخيص دقيق لأمراض الجلد المختلفة باستخدام صور الآفات الجلدية</p>
+                    <ul class="model-features">
+                        <li>9 أنواع من الأمراض الجلدية</li>
+                        <li>دقة عالية في التشخيص</li>
+                        <li>نتائج فورية</li>
+                    </ul>
+                    <a href="{{ url_for('skin_diagnosis') }}" class="btn btn-skin">ابدأ التشخيص</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="model-card brain-model animate-card">
+                    <div class="model-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>تشخيص أورام الدماغ</h3>
+                    <p>تحليل صور الرنين المغناطيسي للكشف عن الأورام الدماغية</p>
+                    <ul class="model-features">
+                        <li>4 أنواع من الأورام</li>
+                        <li>تحليل صور MRI</li>
+                        <li>تقرير مفصل</li>
+                    </ul>
+                    <a href="{{ url_for('brain_diagnosis') }}" class="btn btn-brain">ابدأ التشخيص</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="model-card covid-model animate-card">
+                    <div class="model-icon">
+                        <i class="fas fa-lungs-virus"></i>
+                    </div>
+                    <h3>تشخيص كوفيد-19</h3>
+                    <p>تحليل صور الأشعة السينية للصدر للكشف عن كوفيد-19</p>
+                    <ul class="model-features">
+                        <li>3 حالات رئوية</li>
+                        <li>نتائج سريعة</li>
+                        <li>تحليل دقيق</li>
+                    </ul>
+                    <a href="{{ url_for('covid_diagnosis') }}" class="btn btn-covid">ابدأ التشخيص</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="how-it-works-section">
+    <div class="container">
+        <h2 class="section-title text-center">كيف يعمل النظام</h2>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <div class="step-card animate-step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-upload step-icon"></i>
+                    <h4>رفع الصورة</h4>
+                    <p>اختر رفع صورة من جهازك أو استخدام الكاميرا</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="step-card animate-step-delay-1">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-cogs step-icon"></i>
+                    <h4>المعالجة</h4>
+                    <p>يقوم النظام بمعالجة الصورة وتحليلها</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="step-card animate-step-delay-2">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-robot step-icon"></i>
+                    <h4>التحليل</h4>
+                    <p>يستخدم الذكاء الاصطناعي لتشخيص الحالة</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="step-card animate-step-delay-3">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-chart-bar step-icon"></i>
+                    <h4>النتيجة</h4>
+                    <p>احصل على تقرير مفصل بنتائج التشخيص</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
